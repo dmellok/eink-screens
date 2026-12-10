@@ -1,0 +1,3 @@
+playwright>=1.40
+Pillow>=10
+requests>=2.31

@@ -31,6 +31,11 @@ because the Sticky's reader firmware reads BMP while the dashboard firmwares rea
 
 ## What's here
 
+**New: Johto for the Paperwhite.** The 100 Pokémon of Johto, #152 to #251, join the
+Kanto 151 in the three English Paperwhite folders: `kindle-pw`, `kindle-oasis-pw12` and `kindle-pw2`.
+They use the Generation II type chart, types, dex text and Gold/Silver learnset (see
+[below](#the-paperwhite-pokédex-is-a-different-layout)).
+
 **New: [Diamond/Pearl Sinnoh Pokédex](Pokédex/diamond-pearl/README.md)** — 151
 regional entries with original Gen IV pixel sprites, both Diamond and Pearl
 descriptions, and retro light/dark shell layouts for X3 and X4.
@@ -42,10 +47,10 @@ Contributed by [d-r-e](https://github.com/d-r-e).
 | [`Pokédex/x4`](Pokédex/x4) | All 151 original Kanto Pokémon as 480×800 data-sheet screens for the X4 |
 | [`Pokédex/x3`](Pokédex/x3) | The same 151 screens at 528×792 for the X3 |
 | [`Pokédex/reterminal-sticky`](Pokédex/reterminal-sticky) | The same 151 screens as PNG for the reTerminal Sticky held upright (see below) |
-| [`Pokédex/kindle-pw`](Pokédex/kindle-pw) | The same 151 at 1236×1648, expanded for the Paperwhite (see below) |
+| [`Pokédex/kindle-pw`](Pokédex/kindle-pw) | The 151 Kanto Pokémon and the 100 of Johto (#152 to #251) at 1236×1648, expanded for the Paperwhite (see below) |
 | [`Pokédex/kindle-scribe`](Pokédex/kindle-scribe) | The same 151 at 1860×2480, expanded again for the Scribe (see below) |
-| [`Pokédex/kindle-oasis-pw12`](Pokédex/kindle-oasis-pw12) | The same expanded layout at 1264×1680 (Oasis, 12th-gen Paperwhite) |
-| [`Pokédex/kindle-pw2`](Pokédex/kindle-pw2) | The same expanded layout at 758×1024 (1st/2nd-gen Paperwhite) |
+| [`Pokédex/kindle-oasis-pw12`](Pokédex/kindle-oasis-pw12) | The same expanded layout at 1264×1680 (Oasis, 12th-gen Paperwhite), Kanto and Johto |
+| [`Pokédex/kindle-pw2`](Pokédex/kindle-pw2) | The same expanded layout at 758×1024 (1st/2nd-gen Paperwhite), Kanto and Johto |
 | [`Pokédex/kobo-libra-colour`](Pokédex/kobo-libra-colour) | 1264×1680 **in colour**, red Pokédex shell, for the Kobo Libra Colour |
 | [`Pokédex/kobo-clara-colour`](Pokédex/kobo-clara-colour) | The same colour sheet at 1072×1448 for the Kobo Clara Colour |
 | [`Pokédex/kindle-pw3-zh`](Pokédex/kindle-pw3-zh) | 1072×1448 **in Simplified Chinese** for the 3rd-gen Paperwhite (see below) |
@@ -132,6 +137,17 @@ base friendship, and a computed type-matchup panel.
 That matchup panel uses the **Generation I** type chart, not the modern one, to match the Kanto
 roster and the Red/Blue learnset beside it. It is derived from PokéAPI's `past_damage_relations`
 rather than transcribed, so Ghost deals 0 to Psychic, and Bug and Poison hit each other for 2×.
+
+The Johto sheets (#152 to #251) follow the same rules one generation on. Their matchup panel
+uses the **Generation II** chart, which has Dark and Steel but no Fairy, so Steel resists Ghost
+and Dark. Their types are the Generation II ones, so Togepi, Snubbull and Cleffa are Normal and
+Marill is Water. The dex text is Pokémon Gold's, and the learnset is the Gold/Silver level-up list.
+Evolution chains stop at #251: Pichu comes before Pikachu, but Gligar and Sneasel do not evolve,
+because their evolutions came later. Stats, abilities and egg groups are today's values, as on
+the Kanto sheets. The `kindle-oasis-pw12` and `kindle-pw2` sheets are the same layout drawn again
+at that size, not resized copies, so the pixel sprites keep hard edges.
+
+The renderer behind them is in [`Pokédex/tools/kindle-sheet`](Pokédex/tools/kindle-sheet).
 
 The same expanded layout is also rendered at 1264×1680 and 758×1024. **600×800 is different**:
 that panel is too small to carry the dense panels legibly, so `kindle-6in` uses the compact
@@ -247,6 +263,8 @@ GitHub can't zip a single folder from the web UI, so either:
    The Pokédex lives in one place, [Pokédex v2.0](../../releases/tag/pokedex-v2.0), with a zip
    per panel size; the other sets have a release each
    (`constellations-*`, `magic-*`, `scp-*`, `prehistoric-*`).
+   The Pokédex v2.0 zips hold the Kanto 151. The Johto sheets are not in them: take those from
+   the folders.
 2. **download-directory:** paste a folder URL into <https://download-directory.github.io>, or use
    these direct links:
    - [Download Pokédex/x4 as zip](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fdmellok%2Feink-screens%2Ftree%2Fmain%2FPok%C3%A9dex%2Fx4)
